@@ -4,7 +4,9 @@ Sanitized documentation and safe configuration examples for Chris's home lab/med
 
 ## Included
 - `docs/home-lab-runbook.md` - living runbook for architecture, storage, operations, recovery, and troubleshooting
+- `docs/agent-rebuild-guide.md` - sanitized, step-by-step blueprint for an agent to build a comparable lab on a new host
 - `compose/` - sanitized Docker Compose files
+- `compose/.env.example` - required host settings with no secret values
 - `scripts/check-nas-health.example.sh` - example NAS health-check script with alert target redacted
 
 ## Maintenance rule

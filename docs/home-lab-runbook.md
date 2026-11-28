@@ -430,6 +430,7 @@ Current enabled Prowlarr indexers:
 - TorrentGalaxy
 - NinjaCentral (Usenet/Newznab; synced to both Radarr and Sonarr)
 - NZBGeek (Usenet/Newznab; synced to both Radarr and Sonarr)
+- altHUB (Usenet/Newznab; synced to both Radarr and Sonarr)
 
 Disabled as low-value for TV:
 - YTS
@@ -439,6 +440,7 @@ Notes:
 - general English TV/movie usefulness mainly comes from 1337x, EZTV, LimeTorrents, TPB, TorrentGalaxy
 - NinjaCentral is configured in Prowlarr with its API key held only in 1Password; use the `radarr-sync` tag so Radarr receives it, while Sonarr receives it through its untagged application mapping
 - NZBGeek follows the same Prowlarr mapping and secret-handling pattern as NinjaCentral.
+- altHUB follows the same Prowlarr mapping and secret-handling pattern as NinjaCentral.
 - better long-tail coverage would likely come from private trackers
 
 ## 8. qBittorrent tuning

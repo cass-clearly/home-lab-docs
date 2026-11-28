@@ -149,6 +149,7 @@ Important details:
 - Frugal Usenet is configured with the West Coast primary server, a lower-priority European fallback, and the separate lower-priority bonus server. Keep the account credentials only in the Assistant-vault `Frugalusenet` item; never put them in Compose, the runbook, or git.
 - Radarr and Sonarr retain qBittorrent as their torrent client and each also have SABnzbd enabled as their Usenet client.
 - Validation on 2026-11-27: one targeted monitored search in each of Radarr and Sonarr produced a SABnzbd queue item. Do not use a library-wide search merely to test this path.
+- On 2026-11-27, `Come Dine with Me` (UK, 2005) was added to Sonarr with the HD-720p profile and future-only monitoring; no historical backfill search was run.
 
 ### Plex client compatibility note
 - Routine media-stack update on 2026-09-14: Plex Media Server was upgraded to `1.43.4.10903-e5521bd8c`; Sonarr and Radarr were refreshed from their upstream `latest` LinuxServer images and reported `4.0.19.2979` and `6.3.0.10514`, respectively. Verified after the restart: Plex `/identity`, Sonarr `/ping`, and Radarr `/ping` each returned HTTP `200`. Plex's graceful restart became stuck while stopping, so the service was explicitly killed and started; it then returned healthy. If a future Plex restart remains in `deactivating` after roughly a minute, use `sudo systemctl kill -s SIGKILL plexmediaserver`, then `sudo systemctl start plexmediaserver` and verify `curl -fsS http://127.0.0.1:32400/identity`.

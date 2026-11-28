@@ -146,7 +146,7 @@ Important details:
 - its host UI/API port is `8082`; Radarr and Sonarr connect to the Docker service name `sabnzbd` on port `8080`
 - incomplete downloads use `/mnt/das/data/usenet/incomplete`; completed downloads use `/mnt/das/data/usenet/complete`
 - categories are `radarr` and `sonarr`, which produce completed paths visible to each Arr app under its shared `/data` mount
-- Frugal Usenet is configured with the North American primary server, a lower-priority European fallback, and the separate lower-priority bonus server. Keep the account credentials only in the Assistant-vault `Frugalusenet` item; never put them in Compose, the runbook, or git.
+- Frugal Usenet is configured with the West Coast primary server, a lower-priority European fallback, and the separate lower-priority bonus server. Keep the account credentials only in the Assistant-vault `Frugalusenet` item; never put them in Compose, the runbook, or git.
 - Radarr and Sonarr retain qBittorrent as their torrent client and each also have SABnzbd enabled as their Usenet client.
 
 ### Plex client compatibility note

@@ -43,6 +43,11 @@ Current storage design:
 ### Capacity
 Usable size is capped to the smaller RAID member, so the current usable volume is about **5.5 TB**.
 
+#### Capacity recovery — 2026-11-28
+- The volume reached 95% utilization during a large SABnzbd backlog (1,105 jobs, approximately 2.06 TiB remaining). Keep the bulk queue idle until capacity is deliberately allocated.
+- Ten oversized movie files were replaced or removed to reclaim capacity. Nine replacement files are below 7 GiB; `Avatar (2009)` did not meet that threshold (13.21 GiB), so it was deleted and its Radarr record was removed with file deletion and import exclusion. Do not re-add it automatically.
+- Verified after deletion: 283.03 GiB available on `/mnt/das/data`; the Avatar directory and Radarr record were absent.
+
 ### Important directories
 Current canonical layout under `/mnt/das/data`:
 - `torrents/incomplete/`

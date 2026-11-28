@@ -428,6 +428,7 @@ Current enabled Prowlarr indexers:
 - The Pirate Bay
 - Tokyo Toshokan
 - TorrentGalaxy
+- NinjaCentral (Usenet/Newznab; synced to both Radarr and Sonarr)
 
 Disabled as low-value for TV:
 - YTS
@@ -435,6 +436,7 @@ Disabled as low-value for TV:
 Notes:
 - anime-related sources are mainly for anime/Japanese content
 - general English TV/movie usefulness mainly comes from 1337x, EZTV, LimeTorrents, TPB, TorrentGalaxy
+- NinjaCentral is configured in Prowlarr with its API key held only in 1Password; use the `radarr-sync` tag so Radarr receives it, while Sonarr receives it through its untagged application mapping
 - better long-tail coverage would likely come from private trackers
 
 ## 8. qBittorrent tuning

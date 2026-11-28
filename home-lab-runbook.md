@@ -137,6 +137,18 @@ Apps in the stack:
 - **Bazarr**: subtitles
 - **Plex**: media server
 
+### SABnzbd (Usenet)
+Purpose:
+- Usenet download client for the Newznab indexers managed by Prowlarr
+
+Important details:
+- runs as the `sabnzbd` service in `/opt/compose/arr-stack/docker-compose.yml`; its configuration is `/opt/compose/arr-stack/sabnzbd`
+- its host UI/API port is `8082`; Radarr and Sonarr connect to the Docker service name `sabnzbd` on port `8080`
+- incomplete downloads use `/mnt/das/data/usenet/incomplete`; completed downloads use `/mnt/das/data/usenet/complete`
+- categories are `radarr` and `sonarr`, which produce completed paths visible to each Arr app under its shared `/data` mount
+- Frugal Usenet is configured with the North American primary server, a lower-priority European fallback, and the separate lower-priority bonus server. Keep the account credentials only in the Assistant-vault `Frugalusenet` item; never put them in Compose, the runbook, or git.
+- Radarr and Sonarr retain qBittorrent as their torrent client and each also have SABnzbd enabled as their Usenet client.
+
 ### Plex client compatibility note
 - Routine media-stack update on 2026-09-14: Plex Media Server was upgraded to `1.43.4.10903-e5521bd8c`; Sonarr and Radarr were refreshed from their upstream `latest` LinuxServer images and reported `4.0.19.2979` and `6.3.0.10514`, respectively. Verified after the restart: Plex `/identity`, Sonarr `/ping`, and Radarr `/ping` each returned HTTP `200`. Plex's graceful restart became stuck while stopping, so the service was explicitly killed and started; it then returned healthy. If a future Plex restart remains in `deactivating` after roughly a minute, use `sudo systemctl kill -s SIGKILL plexmediaserver`, then `sudo systemctl start plexmediaserver` and verify `curl -fsS http://127.0.0.1:32400/identity`.
 - On 2026-10-19, refreshed APT metadata and checked the configured Plex repository. Plex Media Server was already current at `1.43.4.10903-e5521bd8c`, so no package change or restart was needed. `plexmediaserver` was active and `http://127.0.0.1:32400/identity` returned HTTP `200` with that version. A separate GitHub CLI APT repository has a missing signing key; it did not affect the Plex repository refresh or Plex health check.
@@ -448,7 +460,7 @@ Notes:
 - NZBGeek follows the same Prowlarr mapping and secret-handling pattern as NinjaCentral.
 - altHUB follows the same Prowlarr mapping and secret-handling pattern as NinjaCentral.
 - DrunkenSlug follows the same Prowlarr mapping and secret-handling pattern as NinjaCentral.
-- The stack currently has only qBittorrent as a torrent download client. Before these Usenet indexers can produce downloads, add a paid Usenet provider and a configured SABnzbd or NZBGet download client to both Radarr and Sonarr.
+- The Usenet indexers use SABnzbd and Frugal Usenet; qBittorrent remains available for torrent results. Keep at least two good indexers for catalog and availability differences, but do not add duplicates just for count.
 - better long-tail coverage would likely come from private trackers
 
 ## 8. qBittorrent tuning

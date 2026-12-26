@@ -193,6 +193,13 @@ Important details:
 - Keep the original MKV until playback of the MP4 is confirmed. Trigger a targeted Plex refresh for `/mnt/das/data/media/TV Shows/The Bear` after creating the MP4.
 - If the MP4 workaround does not play, replace the release rather than attempting to "strip Dolby Vision"; a true Profile 5 file cannot be converted to HDR10 losslessly by remuxing alone.
 
+### 2026-12-25 Samsung Dolby Vision Profile 5 recovery
+- The Samsung Plex client rejected `Percy Jackson and the Olympians` S03E01, S03E02, and S03E04 with a Dolby Vision Profile 5 error. Probe the actual media; release names and indexer seed counts are not sufficient evidence.
+- The compatible replacements were native 1080p H.264 High, `yuv420p`, BT.709 files with EAC3 audio. Validate full file contents, duration, and `ffprobe` stream metadata before import.
+- Hardlink a verified replacement into the existing show folder using an `{edition-SDR-H264}` filename, then run a targeted Plex scan. Confirm Plex exposes the new H.264 media variant and metadata refresh returns HTTP 200 before retiring the Profile 5 source.
+- Only after that confirmation, send the unplayable source to trash and remove the completed torrent from qBittorrent with `deleteFiles=false`; the hardlink preserves the verified library file without duplicating storage.
+- qBittorrent may leave targeted releases behind a large queue. Force-start can bypass the queue, but completion state alone is not enough: inspect the torrent's actual file list and probe the completed video before trusting it.
+
 ### 2026-06-01 Plex episode-order mismatch note
 - If Plex shows a long run of episodes as "off by one," check whether the source release **combined a multi-part special into one file** while Plex metadata expects separate parts.
 - Concrete example: `Seinfeld` season 6 had a `S06E14` file that runs about **45 minutes**. That file is effectively a combined `Highlights of 100` special, while Plex metadata commonly expects it split as `S06E14` + `S06E15`.
